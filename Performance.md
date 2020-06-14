@@ -1,7 +1,8 @@
-## Execution time
-
 Currently, performance of ruruby in speed is not satisfactory.  
 Here is a preliminary report:
+
+
+## Execution time
 
 (Run on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.) 
 

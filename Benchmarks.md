@@ -19,6 +19,8 @@ Programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>
 
 ### Optcarrot benchmark results
 
+You can see the results of optcarrot benchmark for ruruby and other Ruby implementations [here](https://github.com/mame/optcarrot/blob/master/doc/benchmark.md).
+
 | benchmark |   CRuby(2.8.0)   |     ruruby      |  rate  |
 | :-------: | :--------------: | :-------------: | :----: |
 | optcarrot | 48.46 ± 1.33 fps | 8.39 ± 0.55 fps | x 5.78 |

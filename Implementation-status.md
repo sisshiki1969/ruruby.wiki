@@ -1,5 +1,3 @@
-## Implementation status
-
 Attention:
 Still in alpha, so the implementation and builtin libraries are immature.  
 Please note that some of features listed below are functional but still currently incomplete.

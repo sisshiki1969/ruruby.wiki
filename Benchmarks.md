@@ -3,7 +3,7 @@ Here is a preliminary report:
 
 ## Execution time
 
-(Run on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.) 
+(Run on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.)
 
 |     benchmark     | CRuby(2.8.0)  |     ruruby     |  rate  |
 | :---------------: | :-----------: | :------------: | :----: |
@@ -12,19 +12,19 @@ Here is a preliminary report:
 |    app_fib.rb     | 0.45 ± 0.01 s | 1.92 ± 0.03 s  | x 4.27 |
 |  app_aobench.rb   | 8.94 ± 0.05 s | 24.03 ± 0.18 s | x 2.69 |
 
-Mean and SD of execution time (exexuted 5 times) in seconds are shown.  
+Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
-Programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>  
+Programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>
 
-### Optcarrot benchmark results
+## Optcarrot benchmark results
 
+Optcarrot is a NES emulator, and a semi-official benchmark program for Ruby, on <https://github.com/mame/optcarrot>.  
 You can see the results of optcarrot benchmark for ruruby and other Ruby implementations [here](https://github.com/mame/optcarrot/blob/master/doc/benchmark.md).
 
 | benchmark |   CRuby(2.8.0)   |     ruruby      |  rate  |
 | :-------: | :--------------: | :-------------: | :----: |
 | optcarrot | 48.46 ± 1.33 fps | 8.39 ± 0.55 fps | x 5.78 |
 
-Optcarrot is a NES emulator, and a semi-official benchmark program for Ruby, on <https://github.com/mame/optcarrot>.  
 Frames per seconds are shown.  
 The higher, the better.
 

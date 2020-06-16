@@ -21,10 +21,12 @@ Programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>
 Optcarrot is a NES emulator, and a semi-official benchmark program for Ruby, on <https://github.com/mame/optcarrot>.  
 You can see the results of optcarrot benchmark for ruruby and other Ruby implementations [here](https://github.com/mame/optcarrot/blob/master/doc/benchmark.md).
 
-| benchmark |   CRuby(2.8.0)   |     ruruby      |  rate  |
-| :-------: | :--------------: | :-------------: | :----: |
-| optcarrot | 48.46 ± 1.33 fps | 8.39 ± 0.55 fps | x 5.78 |
+|    benchmark      |       ruby        |      ruruby      |  rate  |
+| :---------------: | :---------------: | :--------------: | :----: |
+|    optcarrot      | 48.43 ± 0.51 fps  | 8.40 ± 0.14 fps  | x 5.77 |
+| optcarrot --opt\* | 144.02 ± 0.44 fps | 33.32 ± 1.59 fps | x 4.32 |
 
+\* With --opt option, optcarrot rewrites itself for optimization in speed.  
 Frames per seconds are shown.  
 The higher, the better.
 
@@ -32,10 +34,12 @@ The higher, the better.
 
 To investigate memory consumption, maximum resident set size was measured using gnu-time.
 
-|     benchmark     | CRuby(2.8.0) | ruruby |  rate  |
-| :---------------: | :----------: | :----: | :----: |
-| so_mandelbrot.rb  |    14.0M     |  4.9M  | x 0.35 |
-| app_mandelbrot.rb |    14.0M     | 17.4M  | x 1.24 |
-|    app_fib.rb     |    13.7M     |  4.6M  | x 0.34 |
-|  app_aobench.rb   |    14.5M     | 21.7M  | x 1.50 |
-|     optcarrot     |    68.4M     | 90.8M  | x 1.33 |
+|     benchmark     | CRuby(2.8.0) | ruruby |  rate   |
+| :---------------: | :----------: | :----: | :-----: |
+| so_mandelbrot.rb  |    14.0M     |  4.9M  | x 0.35  |
+| app_mandelbrot.rb |    14.0M     | 17.4M  | x 1.24  |
+|    app_fib.rb     |    13.7M     |  4.6M  | x 0.34  |
+|  app_aobench.rb   |    14.5M     | 21.7M  | x 1.50  |
+|     optcarrot     |    68.4K     | 90.6K  | x 1.32  |
+|  optcarrot --opt  |     0.1M     |  4.0M  | x 46.30 |
+

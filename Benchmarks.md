@@ -27,9 +27,9 @@ Produce and consume a lot of objects, and execute numerous method calls.
 
 #### app_fib.rb
 
-Huge number of method calls.
+A huge number of recursive method calls.
 
-### app_aobench.rb
+#### app_aobench.rb
 
 Produce and consume a lot of objects, executing a huge number of calculations and  method calls.
 

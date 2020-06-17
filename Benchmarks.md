@@ -14,7 +14,24 @@ Here is a preliminary report:
 
 Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
-Programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>
+These programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>
+The characteristics of the benchmark program used described below.
+
+#### so_mandelbrot.rb
+
+A lot of arythmetic calculations with local variables in for-loop, producing almost no objects.
+
+#### app_mandelbrot.rb
+
+Produce and consume a lot of objects, and execute numerous method calls.
+
+#### app_fib.rb
+
+Huge number of method calls.
+
+### app_aobench.rb
+
+Produce and consume a lot of objects, executing a huge number of calculations and  method calls.
 
 ## Optcarrot benchmark results
 

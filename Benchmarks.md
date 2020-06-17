@@ -15,7 +15,7 @@ Here is a preliminary report:
 Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
 These programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>  
-The characteristics of the benchmark program used described below.
+The characteristics of the benchmark program are described below.
 
 #### so_mandelbrot.rb
 

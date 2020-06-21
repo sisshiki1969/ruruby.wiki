@@ -5,12 +5,10 @@ Here is a preliminary report:
 
 (Run on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.)
 
-|     benchmark     | CRuby(2.8.0)  |     ruruby     |  rate  |
-| :---------------: | :-----------: | :------------: | :----: |
-| so_mandelbrot.rb  | 1.72 ± 0.02 s | 2.52 ± 0.05 s  | x 1.46 |
-| app_mandelbrot.rb | 2.18 ± 0.02 s | 5.97 ± 0.10 s  | x 2.74 |
-|    app_fib.rb     | 0.45 ± 0.01 s | 1.92 ± 0.03 s  | x 4.27 |
-|  app_aobench.rb   | 8.94 ± 0.05 s | 24.03 ± 0.18 s | x 2.69 |
+| so_mandelbrot.rb  | 1.92 ± 0.03 s | 2.32 ± 0.02 s  | x 1.21 |
+| app_mandelbrot.rb | 2.34 ± 0.02 s | 6.26 ± 0.12 s  | x 2.68 |
+|    app_fibo.rb    | 0.50 ± 0.02 s | 1.95 ± 0.01 s  | x 3.87 |
+|  app_aobench.rb   | 9.81 ± 0.30 s | 26.44 ± 0.27 s | x 2.70 |
 
 Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
@@ -38,12 +36,12 @@ Produce and consume a lot of objects, executing a huge number of calculations an
 Optcarrot is a NES emulator, and a semi-official benchmark program for Ruby, on <https://github.com/mame/optcarrot>.  
 You can see the results of optcarrot benchmark for ruruby and other Ruby implementations [here](https://github.com/mame/optcarrot/blob/master/doc/benchmark.md).
 
-|    benchmark      |       ruby        |      ruruby      |  rate  |
-| :---------------: | :---------------: | :--------------: | :----: |
-|    optcarrot      | 48.43 ± 0.51 fps  | 8.40 ± 0.14 fps  | x 5.77 |
-| optcarrot --opt\* | 144.02 ± 0.44 fps | 33.32 ± 1.59 fps | x 4.32 |
+|    benchmark    |   CRuby(2.8.0)    |      ruruby      |  rate  |
+| :-------------: | :---------------: | :--------------: | :----: |
+|    optcarrot    | 45.49 ± 1.86 fps  | 7.91 ± 0.08 fps  | x 5.75 |
+| optcarrot --opt | 136.92 ± 5.80 fps | 35.99 ± 0.87 fps | x 3.80 |
 
-\* With --opt option, optcarrot rewrites itself for optimization in speed.  
+\* With --opt option, optcarrot rewrites its own code for optimization in speed.  
 Frames per seconds are shown.  
 The higher, the better.
 
@@ -53,10 +51,11 @@ To investigate memory consumption, maximum resident set size was measured using 
 
 |     benchmark     | CRuby(2.8.0) | ruruby |  rate   |
 | :---------------: | :----------: | :----: | :-----: |
-| so_mandelbrot.rb  |    14.0M     |  4.9M  | x 0.35  |
-| app_mandelbrot.rb |    14.0M     | 17.4M  | x 1.24  |
-|    app_fib.rb     |    13.7M     |  4.6M  | x 0.34  |
-|  app_aobench.rb   |    14.5M     | 21.7M  | x 1.50  |
-|     optcarrot     |    68.4K     | 90.6K  | x 1.32  |
-|  optcarrot --opt  |     0.1M     |  4.0M  | x 46.30 |
+| so_mandelbrot.rb  |    14.0M     |  4.8M  | x 0.34  |
+| app_mandelbrot.rb |    14.0M     |  6.4M  | x 0.46  |
+|    app_fib.rb     |    13.8M     |  4.6M  | x 0.34  |
+|  app_aobench.rb   |    14.5M     |  7.2M  | x 0.50  |
+|     optcarrot     |    68.5M     | 81.2M  | x 1.19  |
+|  optcarrot --opt  |    0.1G      |  1.5G  | x 16.94 |
+
 

@@ -5,6 +5,8 @@ Here is a preliminary report:
 
 (Run on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.)
 
+|     benchmark     | CRuby(2.8.0)  |     ruruby     |  rate  |
+| :---------------: | :-----------: | :------------: | :----: |
 | so_mandelbrot.rb  | 1.92 ± 0.03 s | 2.32 ± 0.02 s  | x 1.21 |
 | app_mandelbrot.rb | 2.34 ± 0.02 s | 6.26 ± 0.12 s  | x 2.68 |
 |    app_fibo.rb    | 0.50 ± 0.02 s | 1.95 ± 0.01 s  | x 3.87 |

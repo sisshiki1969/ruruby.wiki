@@ -5,12 +5,12 @@ Here is a preliminary report:
 
 (Run on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.)
 
-|     benchmark     | CRuby(2.8.0)  |     ruruby     |  rate  |
-| :---------------: | :-----------: | :------------: | :----: |
-| so_mandelbrot.rb  | 1.88 ± 0.01 s | 2.18 ± 0.02 s  | x 1.16 |
-| app_mandelbrot.rb | 2.34 ± 0.06 s | 4.56 ± 0.07 s  | x 1.95 |
-|    app_fibo.rb    | 0.48 ± 0.01 s | 1.71 ± 0.01 s  | x 3.55 |
-|  app_aobench.rb   | 9.84 ± 0.08 s | 20.19 ± 0.47 s | x 2.05 |
+|     benchmark     | CRuby(2.8.0)   |     ruruby     |  rate  |
+| :---------------: | :------------: | :------------: | :----: |
+| so_mandelbrot.rb  | 2.05 ± 0.01 s  | 2.15 ± 0.02 s  | x 1.05 |
+| app_mandelbrot.rb | 2.36 ± 0.01 s  | 4.65 ± 0.05 s  | x 1.97 |
+|    app_fibo.rb    | 0.53 ± 0.01 s  | 1.62 ± 0.03 s  | x 3.07 |
+|  app_aobench.rb   | 10.26 ± 0.32 s | 19.32 ± 0.37 s | x 1.88 |
 
 Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
@@ -25,7 +25,7 @@ A lot of arythmetic calculations with local variables in for-loop, producing alm
 
 Produce and consume a lot of objects, and execute numerous method calls.
 
-#### app_fib.rb
+#### app_fibo.rb
 
 A huge number of recursive method calls.
 
@@ -40,8 +40,8 @@ You can see the results of optcarrot benchmark for ruruby and other Ruby impleme
 
 |    benchmark    |   CRuby(2.8.0)    |      ruruby      |  rate  |
 | :-------------: | :---------------: | :--------------: | :----: |
-|    optcarrot    | 46.64 ± 1.00 fps  | 13.57 ± 0.14 fps | x 3.44 |
-| optcarrot --opt | 136.40 ± 1.40 fps | 46.61 ± 0.69 fps | x 2.93 |
+|    optcarrot    | 45.22 ± 2.00 fps  | 13.86 ± 0.09 fps | x 3.26 |
+| optcarrot --opt | 138.37 ± 5.31 fps | 52.20 ± 2.83 fps | x 2.65 |
 
 \* With --opt option, optcarrot rewrites its own code for optimization in speed.  
 Frames per seconds are shown.  
@@ -50,8 +50,9 @@ The higher, the better.
 ## Memory consumption
 
 To investigate memory consumption, maximum resident set size was measured using gnu-time.
+Memory consumption of ruruby is around 40%-50% as compared with CRuby, but extremely high in some benchmarks (probably due to undetermined bugs).
 
-|     benchmark     | ruby  | ruruby  |  rate   |
+|     benchmark     | CRuby | ruruby  |  rate   |
 | :---------------: | :---: | :-----: | :-----: |
 | so_mandelbrot.rb  | 14.1M |  5.9M   | x 0.42  |
 | app_mandelbrot.rb | 14.0M |  7.1M   | x 0.51  |

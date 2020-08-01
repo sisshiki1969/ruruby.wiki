@@ -7,10 +7,10 @@ Here is a preliminary report:
 
 |     benchmark     | CRuby(2.8.0)   |     ruruby     |  rate  |
 | :---------------: | :------------: | :------------: | :----: |
-| so_mandelbrot.rb  | 2.05 ± 0.01 s  | 2.15 ± 0.02 s  | x 1.05 |
-| app_mandelbrot.rb | 2.36 ± 0.01 s  | 4.65 ± 0.05 s  | x 1.97 |
-|    app_fibo.rb    | 0.53 ± 0.01 s  | 1.62 ± 0.03 s  | x 3.07 |
-|  app_aobench.rb   | 10.26 ± 0.32 s | 19.32 ± 0.37 s | x 1.88 |
+| so_mandelbrot.rb  | 2.04 ± 0.02 s  | 1.61 ± 0.02 s  | x 0.79 |
+| app_mandelbrot.rb | 2.36 ± 0.01 s  | 4.34 ± 0.03 s  | x 1.84 |
+| app_fibo.rb       | 0.53 ± 0.01 s  | 1.60 ± 0.02 s  | x 3.05 |
+| app_aobench.rb    | 9.98 ± 0.41 s  | 18.16 ± 0.30 s | x 1.82 |
 
 Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
@@ -40,8 +40,8 @@ You can see the results of optcarrot benchmark for ruruby and other Ruby impleme
 
 |    benchmark    |   CRuby(2.8.0)    |      ruruby      |  rate  |
 | :-------------: | :---------------: | :--------------: | :----: |
-|    optcarrot    | 45.22 ± 2.00 fps  | 13.86 ± 0.09 fps | x 3.26 |
-| optcarrot --opt | 138.37 ± 5.31 fps | 52.20 ± 2.83 fps | x 2.65 |
+| optcarrot       | 44.75 ± 0.31 fps  | 13.72 ± 0.27 fps | x 3.26 |
+| optcarrot --opt | 137.00 ± 1.89 fps | 56.55 ± 1.04 fps | x 2.42 |
 
 \* With --opt option, optcarrot rewrites its own code for optimization in speed.  
 Frames per seconds are shown.  
@@ -54,11 +54,11 @@ Memory consumption of ruruby is around 40%-50% as compared with CRuby, but extre
 
 |     benchmark     | CRuby | ruruby  |  rate   |
 | :---------------: | :---: | :-----: | :-----: |
-| so_mandelbrot.rb  | 14.1M |  5.9M   | x 0.42  |
-| app_mandelbrot.rb | 14.0M |  7.1M   | x 0.51  |
-|    app_fibo.rb    | 13.8M |  4.6M   | x 0.33  |
-|  app_aobench.rb   | 14.5M |  8.0M   | x 0.55  |
-|     optcarrot     | 68.4M |  73.8M  | x 1.08  |
-|  optcarrot --opt  | 86.1M | 1038.2M | x 12.05 |
+| so_mandelbrot.rb  | 22.3M | 5.9M    | x 0.27  |
+| app_mandelbrot.rb | 22.2M | 7.2M    | x 0.32  |
+| app_fibo.rb       | 21.9M | 4.7M    | x 0.22  |
+| app_aobench.rb    | 22.6M | 7.9M    | x 0.35  |
+| optcarrot         | 76.8M | 64.1M   | x 0.84  |
+| optcarrot --opt   | 94.1M | 1029.9M | x 10.95 |
 
 

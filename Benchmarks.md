@@ -12,7 +12,7 @@ Here is a preliminary report:
 | app_fibo.rb       | 0.52 ± 0.03 s  | 1.59 ± 0.02 s  | x 3.08 |
 | app_aobench.rb    | 10.26 ± 0.32 s | 20.17 ± 0.46 s | x 1.97 |
 
-Mean and SD of execution time (executed 5 times) in seconds are shown.  
+Mean and SD of execution time (executed 8 times) in seconds are shown.  
 The lower, the better.  
 These programs are available on <https://github.com/ruby/ruby/blob/master/benchmark/>  
 The characteristics of the benchmark program are described below.

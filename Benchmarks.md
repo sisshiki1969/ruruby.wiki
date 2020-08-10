@@ -7,10 +7,10 @@ Here is a preliminary report:
 
 |     benchmark     | CRuby(2.8.0)   |     ruruby     |  rate  |
 | :---------------: | :------------: | :------------: | :----: |
-| so_mandelbrot.rb  | 2.04 ± 0.02 s  | 1.61 ± 0.02 s  | x 0.79 |
-| app_mandelbrot.rb | 2.36 ± 0.01 s  | 4.34 ± 0.03 s  | x 1.84 |
-| app_fibo.rb       | 0.53 ± 0.01 s  | 1.60 ± 0.02 s  | x 3.05 |
-| app_aobench.rb    | 9.98 ± 0.41 s  | 18.16 ± 0.30 s | x 1.82 |
+| so_mandelbrot.rb  | 1.97 ± 0.10 s  | 2.00 ± 0.03 s  | x 1.01 |
+| app_mandelbrot.rb | 1.14 ± 0.01 s  | 0.96 ± 0.01 s  | x 0.84 |
+| app_fibo.rb       | 0.52 ± 0.03 s  | 1.59 ± 0.02 s  | x 3.08 |
+| app_aobench.rb    | 10.26 ± 0.32 s | 20.17 ± 0.46 s | x 1.97 |
 
 Mean and SD of execution time (executed 5 times) in seconds are shown.  
 The lower, the better.  
@@ -40,8 +40,8 @@ You can see the results of optcarrot benchmark for ruruby and other Ruby impleme
 
 |    benchmark    |   CRuby(2.8.0)    |      ruruby      |  rate  |
 | :-------------: | :---------------: | :--------------: | :----: |
-| optcarrot       | 44.75 ± 0.31 fps  | 13.72 ± 0.27 fps | x 3.26 |
-| optcarrot --opt | 137.00 ± 1.89 fps | 56.55 ± 1.04 fps | x 2.42 |
+| optcarrot       | 44.57 ± 0.33 fps  | 14.68 ± 0.09 fps | x 3.04 |
+| optcarrot --opt | 141.07 ± 5.55 fps | 57.33 ± 3.29 fps | x 2.46 |
 
 \* With --opt option, optcarrot rewrites its own code for optimization in speed.  
 Frames per seconds are shown.  

@@ -9,7 +9,7 @@ The allocator is a mixed type of a so-called bump allocator and a free list allo
 
 ## Collector
 
-When the collector is invoked by VM, at first, it marks all the objects that can be traced from the root. Next, it searches unmarked (=dead) objects by scanning marking bitmap, and connects them to the free list. Since the current GC is non-moving, fragmentation of heap pages occurs as the program executes, but if all objects in a page are 'dead', the entire page is retrieved and prepared for later allocation.
+When the collector is invoked by VM, at first, it marks all the objects that can be traced from the `root`. The `root` actually means constants(in most cases, bound to Class objects), global variables, local variables in each execution contexts. Next, it searches unmarked (=dead) objects by scanning marking bitmap, and connects them to the free list. Since the current GC is non-moving, fragmentation of heap pages occurs as the program executes, but if all objects in a page are 'dead', the entire page is retrieved and prepared for later allocation.
 
 ## Development
 

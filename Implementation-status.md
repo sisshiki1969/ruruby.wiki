@@ -6,6 +6,7 @@ Please note that some of features listed below are functional but still currentl
   - [x] Bool
   - [x] Integer
   - [x] Float
+  - [x] Imaginary number literal
   - [x] String literal
   - [x] String literal with interpolation
   - [x] Array literal
@@ -14,8 +15,12 @@ Please note that some of features listed below are functional but still currentl
   - [x] Block literal
   - [x] Regular expression
 - Builtin Class
+  - [x] Object
+  - [x] Module
+  - [x] Class
   - [x] Integer
   - [x] Float
+  - [x] Complex
   - [x] Symbol
   - [x] String
   - [x] Range
@@ -27,6 +32,8 @@ Please note that some of features listed below are functional but still currentl
   - [x] Struct
   - [x] Enumerator
   - [x] Fiber
+  - [x] Struct
+  - [x] Exception
 - Variables
   - [x] Local variable
   - [x] Instance variable

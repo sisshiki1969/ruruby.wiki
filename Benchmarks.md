@@ -5,16 +5,19 @@ Here is a preliminary report:
 
 (Run on Ubuntu 20.04.1 LTS on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.)
 
-|     benchmark     |  CRuby(3.0.0)  |     ruruby     |  rate  |
-| :---------------: | :------------: | :------------: | :----: |
-|   loop_times.rb   | 0.79 ± 0.01 s  | 1.16 ± 0.01 s  | x 1.47 |
-|    loop_for.rb    | 0.88 ± 0.03 s  | 1.39 ± 0.02 s  | x 1.58 |
-| loop_whileloop.rb | 0.35 ± 0.00 s  | 0.63 ± 0.01 s  | x 1.78 |
-| so_mandelbrot.rb  | 1.96 ± 0.05 s  | 2.77 ± 0.08 s  | x 1.41 |
-| app_mandelbrot.rb | 1.39 ± 0.01 s  | 1.20 ± 0.02 s  | x 0.87 |
-|    app_fibo.rb    | 0.53 ± 0.02 s  | 1.59 ± 0.01 s  | x 3.00 |
-|  app_aobench.rb   | 10.23 ± 0.33 s | 19.45 ± 0.33 s | x 1.90 |
-|    so_nbody.rb    | 1.14 ± 0.05 s  | 2.38 ± 0.08 s  | x 2.10 |
+|     benchmark      |  CRuby(3.0.0) |     ruruby     |  rate  |
+| :----------------: | :-----------: | :------------: | :----: |
+|   loop_times.rb    | 0.82 ± 0.03 s | 1.15 ± 0.03 s  | x 1.41 |
+|    loop_for.rb     | 0.85 ± 0.01 s | 1.50 ± 0.01 s  | x 1.76 |
+| loop_whileloop.rb  | 0.40 ± 0.01 s | 0.63 ± 0.01 s  | x 1.60 |
+| so_concatenate.rb  | 2.59 ± 0.01 s | 3.13 ± 0.04 s  | x 1.21 |
+| string_scan_str.rb | 0.15 ± 0.00 s | 0.29 ± 0.01 s  | x 2.00 |
+| string_scan_re.rb  | 0.19 ± 0.00 s | 0.30 ± 0.01 s  | x 1.57 |
+|  so_mandelbrot.rb  | 1.90 ± 0.02 s | 2.76 ± 0.03 s  | x 1.46 |
+| app_mandelbrot.rb  | 1.31 ± 0.02 s | 1.24 ± 0.02 s  | x 0.94 |
+|    app_fibo.rb     | 0.53 ± 0.00 s | 1.56 ± 0.01 s  | x 2.95 |
+|   app_aobench.rb   | 9.72 ± 0.40 s | 20.34 ± 0.40 s | x 2.09 |
+|    so_nbody.rb     | 1.10 ± 0.02 s | 2.35 ± 0.04 s  | x 2.13 |
 
 Mean and SD of execution time (executed 8 times) in seconds are shown.  
 The lower, the better.  
@@ -42,10 +45,10 @@ Produce and consume a lot of objects, executing a huge number of calculations an
 Optcarrot is a NES emulator, and a semi-official benchmark program for Ruby, on <https://github.com/mame/optcarrot>.  
 You can see the results of optcarrot benchmark for ruruby and other Ruby implementations [here](https://github.com/mame/optcarrot/blob/master/doc/benchmark.md).
 
-|    benchmark    |   CRuby(3.0.0)    |      ruruby      |  rate  |
+|    benchmark    |    CRuby(3.0.0)   |      ruruby      |  rate  |
 | :-------------: | :---------------: | :--------------: | :----: |
-|    optcarrot    | 44.38 ± 3.22 fps  | 15.41 ± 0.48 fps | x 2.88 |
-| optcarrot --opt | 135.92 ± 2.61 fps | 53.34 ± 2.02 fps | x 2.55 |
+|    optcarrot    | 40.68 ± 0.40 fps  | 14.19 ± 0.05 fps | x 2.87 |
+| optcarrot --opt | 127.21 ± 1.66 fps | 57.36 ± 1.89 fps | x 2.22 |
 
 \* With --opt option, optcarrot rewrites its own code for optimization in speed.  
 Frames per seconds are shown.  
@@ -56,16 +59,19 @@ The higher, the better.
 To investigate memory consumption, maximum resident set size was measured using gnu-time.
 Memory consumption of ruruby is around 20%-25% as compared with CRuby, but extremely high in some benchmarks (probably due to undetermined bugs).
 
-|     benchmark     | CRuby | ruruby  |  rate   |
-| :---------------: | :---: | :-----: | :-----: |
-|   loop_times.rb   | 21.9M |  4.6M   | x 0.21  |
-|    loop_for.rb    | 21.9M |  4.6M   | x 0.21  |
-| loop_whileloop.rb | 21.9M |  4.6M   | x 0.21  |
-| so_mandelbrot.rb  | 21.9M |  5.6M   | x 0.25  |
-| app_mandelbrot.rb | 21.9M |  5.5M   | x 0.25  |
-|    app_fibo.rb    | 21.9M |  4.7M   | x 0.21  |
-|  app_aobench.rb   | 22.4M |  7.9M   | x 0.35  |
-|    so_nbody.rb    | 21.9M |  5.1M   | x 0.23  |
-|     optcarrot     | 80.4M |  64.2M  | x 0.80  |
-|  optcarrot --opt  | 96.1M | 1027.8M | x 10.70 |
+|     benchmark      | CRuby  | ruruby |  rate  |
+| :----------------: | :----: | :----: | :----: |
+|   loop_times.rb    | 22.0M  | 22.0M  | x 1.00 |
+|    loop_for.rb     | 22.0M  | 22.0M  | x 1.00 |
+| loop_whileloop.rb  | 22.1M  | 22.1M  | x 1.00 |
+| so_concatenate.rb  | 139.5M | 239.3M | x 1.72 |
+| string_scan_str.rb | 23.0M  | 22.1M  | x 0.96 |
+| string_scan_re.rb  | 23.0M  | 22.0M  | x 0.96 |
+|  so_mandelbrot.rb  | 22.4M  | 22.1M  | x 0.98 |
+| app_mandelbrot.rb  | 22.4M  | 22.1M  | x 0.98 |
+|    app_fibo.rb     | 22.1M  | 22.0M  | x 1.00 |
+|   app_aobench.rb   | 22.9M  | 22.1M  | x 0.97 |
+|    so_nbody.rb     | 22.1M  | 22.0M  | x 1.00 |
+|     optcarrot      | 81.2M  | 64.1M  | x 0.79 |
+|  optcarrot --opt   | 93.6M  | 808.0M | x 8.63 |
 

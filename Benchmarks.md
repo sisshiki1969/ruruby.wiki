@@ -5,19 +5,19 @@ Here is a preliminary report:
 
 (Run on Ubuntu 20.04.1 LTS on WSL2 on Windows10 with Intel(R) Core(TM) i7-8700K CPU @ 3.70GHz.)
 
-|     benchmark      |  CRuby(3.0.0) |     ruruby     |  rate  |
-| :----------------: | :-----------: | :------------: | :----: |
-|   loop_times.rb    | 0.82 ± 0.03 s | 1.15 ± 0.03 s  | x 1.41 |
-|    loop_for.rb     | 0.85 ± 0.01 s | 1.50 ± 0.01 s  | x 1.76 |
-| loop_whileloop.rb  | 0.40 ± 0.01 s | 0.63 ± 0.01 s  | x 1.60 |
-| so_concatenate.rb  | 2.59 ± 0.01 s | 3.13 ± 0.04 s  | x 1.21 |
-| string_scan_str.rb | 0.15 ± 0.00 s | 0.29 ± 0.01 s  | x 2.00 |
-| string_scan_re.rb  | 0.19 ± 0.00 s | 0.30 ± 0.01 s  | x 1.57 |
-|  so_mandelbrot.rb  | 1.90 ± 0.02 s | 2.76 ± 0.03 s  | x 1.46 |
-| app_mandelbrot.rb  | 1.31 ± 0.02 s | 1.24 ± 0.02 s  | x 0.94 |
-|    app_fibo.rb     | 0.53 ± 0.00 s | 1.56 ± 0.01 s  | x 2.95 |
-|   app_aobench.rb   | 9.72 ± 0.40 s | 20.34 ± 0.40 s | x 2.09 |
-|    so_nbody.rb     | 1.10 ± 0.02 s | 2.35 ± 0.04 s  | x 2.13 |
+|     benchmark      |  CRuby(3.0.0)  |     ruruby     |  rate  |
+| :----------------: | :------------: | :------------: | :----: |
+|   loop_times.rb    | 0.78 ± 0.01 s  | 1.18 ± 0.03 s  | x 1.52 |
+|    loop_for.rb     | 0.85 ± 0.03 s  | 1.54 ± 0.02 s  | x 1.80 |
+| loop_whileloop.rb  | 0.38 ± 0.01 s  | 0.64 ± 0.01 s  | x 1.65 |
+| so_concatenate.rb  | 2.60 ± 0.07 s  | 3.12 ± 0.07 s  | x 1.20 |
+| string_scan_str.rb | 0.14 ± 0.00 s  | 0.29 ± 0.01 s  | x 2.04 |
+| string_scan_re.rb  | 0.18 ± 0.00 s  | 0.29 ± 0.00 s  | x 1.60 |
+|  so_mandelbrot.rb  | 1.92 ± 0.01 s  | 2.78 ± 0.18 s  | x 1.45 |
+| app_mandelbrot.rb  | 1.30 ± 0.01 s  | 1.25 ± 0.02 s  | x 0.96 |
+|    app_fibo.rb     | 0.53 ± 0.01 s  | 1.26 ± 0.03 s  | x 2.39 |
+|   app_aobench.rb   | 10.01 ± 0.10 s | 17.68 ± 0.34 s | x 1.77 |
+|    so_nbody.rb     | 1.08 ± 0.03 s  | 2.22 ± 0.03 s  | x 2.05 |
 
 Mean and SD of execution time (executed 8 times) in seconds are shown.  
 The lower, the better.  
@@ -47,8 +47,8 @@ You can see the results of optcarrot benchmark for ruruby and other Ruby impleme
 
 |    benchmark    |    CRuby(3.0.0)   |      ruruby      |  rate  |
 | :-------------: | :---------------: | :--------------: | :----: |
-|    optcarrot    | 40.68 ± 0.40 fps  | 14.19 ± 0.05 fps | x 2.87 |
-| optcarrot --opt | 127.21 ± 1.66 fps | 57.36 ± 1.89 fps | x 2.22 |
+|    optcarrot    | 39.69 ± 2.04 fps  | 14.82 ± 0.27 fps | x 2.68 |
+| optcarrot --opt | 129.00 ± 1.02 fps | 57.79 ± 2.88 fps | x 2.23 |
 
 \* With --opt option, optcarrot rewrites its own code for optimization in speed.  
 Frames per seconds are shown.  

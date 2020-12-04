@@ -37,7 +37,7 @@ Please note that some of features listed below are functional but still currentl
 - Variables
   - [x] Local variable
   - [x] Instance variable
-  - [ ] Class variable
+  - [x] Class variable
   - [x] Global variable
 - Constants
   - [x] Constant
@@ -52,14 +52,17 @@ Please note that some of features listed below are functional but still currentl
   - [x] Postfix while / until
   - [x] Case-when
   - [x] Return
+  - [ ] Case-in
 - Methods
   - [x] Instance Method
   - [x] Class Method
   - [x] Singleton Method
+  - [x] Method missing
 - Class and Module
-  - [x] Subclass / Inheritance
+  - [x] Subclass
   - [x] Initializer
   - [x] Attribute accessor
-  - [x] Open class (Ad-hoc class definition)
+  - [x] open class (Ad-hoc class definition)
   - [x] Module
+  - [x] include / prepend
 

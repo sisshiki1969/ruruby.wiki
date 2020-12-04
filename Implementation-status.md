@@ -53,6 +53,10 @@ Please note that some of features listed below are functional but still currentl
   - [x] Case-when
   - [x] Return
   - [ ] Case-in
+- Flow control
+  - [x] Break / Next
+  - [x] Retry
+  - [ ] Begin-rescue-ensure
 - Methods
   - [x] Instance Method
   - [x] Class Method

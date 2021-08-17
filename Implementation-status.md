@@ -9,6 +9,8 @@ Please note that some of features listed below are functional but still currentl
   - [x] Imaginary number literal
   - [x] String literal
   - [x] String literal with interpolation
+  - [x] % notation
+  - [x] Heredocument
   - [x] Array literal
   - [x] Hash literal
   - [x] Lambda literal
@@ -34,6 +36,7 @@ Please note that some of features listed below are functional but still currentl
   - [x] Fiber
   - [x] Struct
   - [x] Exception
+  - [x] Binding
 - Variables
   - [x] Local variable
   - [x] Instance variable
@@ -52,11 +55,11 @@ Please note that some of features listed below are functional but still currentl
   - [x] Postfix while / until
   - [x] Case-when
   - [x] Return
-  - [ ] Case-in
+  - [x] Case-in
 - Flow control
   - [x] Break / Next
-  - [x] Retry
-  - [ ] Begin-rescue-ensure
+  - [ ] Retry
+  - [x] Begin-rescue-ensure
 - Methods
   - [x] Instance Method
   - [x] Class Method
@@ -64,9 +67,9 @@ Please note that some of features listed below are functional but still currentl
   - [x] Method missing
 - Class and Module
   - [x] Subclass
+  - [x] Singleton class
   - [x] Initializer
   - [x] Attribute accessor
   - [x] open class (Ad-hoc class definition)
   - [x] Module
   - [x] include / prepend
-

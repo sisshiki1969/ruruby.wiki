@@ -1,4 +1,3 @@
-Currently, performance of ruruby in speed is not satisfactory.  
 Here is a preliminary report:
 
 ## Preface
@@ -11,10 +10,10 @@ All data were compared with CRuby3.0.0.
 Optcarrot is a NES emulator, and a semi-official benchmark program for Ruby, on <https://github.com/mame/optcarrot>.  
 You can see the results of optcarrot benchmark for ruruby and other Ruby implementations [here](https://github.com/mame/optcarrot/blob/master/doc/benchmark.md).
 
-|    benchmark    |       CRuby       |      ruruby      |  rate  |
-| :-------------: | :---------------: | :--------------: | :----: |
-|    optcarrot    | 56.51 ± 0.46 fps  | 28.15 ± 0.07 fps | x 2.01 |
-| optcarrot --opt | 129.66 ± 1.09 fps | 95.14 ± 0.32 fps | x 1.36 |
+|    benchmark    |      CRuby        |      ruruby       |  rate  |
+| :-------------: | :---------------: | :---------------: | :----: |
+|    optcarrot    | 56.09 ± 0.13 fps  | 34.80 ± 0.08 fps  | x 1.61 |
+| optcarrot --opt | 130.53 ± 0.82 fps | 101.85 ± 1.08 fps | x 1.28 |
 
 \* With --opt option, optcarrot rewrites its own code for optimization.  
 Frames per seconds are shown.  
@@ -22,20 +21,25 @@ The higher, the better.
 
 ## Execution time
 
-|     benchmark      |     CRuby     |     ruruby     |  rate  |
-| :----------------: | :-----------: | :------------: | :----: |
-|   loop_times.rb    | 0.73 ± 0.00 s | 0.74 ± 0.04 s  | x 1.02 |
-|    loop_for.rb     | 0.79 ± 0.01 s | 0.87 ± 0.00 s  | x 1.09 |
-| loop_whileloop.rb  | 0.53 ± 0.00 s | 0.54 ± 0.00 s  | x 1.03 |
-| so_concatenate.rb  | 0.52 ± 0.01 s | 0.56 ± 0.00 s  | x 1.07 |
-| string_scan_str.rb | 0.63 ± 0.00 s | 0.87 ± 0.01 s  | x 1.37 |
-| string_scan_re.rb  | 0.95 ± 0.01 s | 0.86 ± 0.01 s  | x 0.91 |
-|  so_mandelbrot.rb  | 1.16 ± 0.01 s | 1.44 ± 0.00 s  | x 1.24 |
-| app_mandelbrot.rb  | 0.83 ± 0.00 s | 1.06 ± 0.00 s  | x 1.27 |
-|    app_fibo.rb     | 0.55 ± 0.01 s | 0.96 ± 0.01 s  | x 1.74 |
-|   app_aobench.rb   | 5.80 ± 0.02 s | 12.24 ± 0.03 s | x 2.11 |
-|    so_nbody.rb     | 0.77 ± 0.00 s | 1.21 ± 0.00 s  | x 1.58 |
-|     collatz.rb     | 5.80 ± 0.01 s | 6.96 ± 0.02 s  | x 1.20 |
+|     benchmark      |    CRuby      |    ruruby     |  rate  |
+| :----------------: | :-----------: | :-----------: | :----: |
+|  accessor_get.rb   | 0.42 ± 0.00 s | 0.43 ± 0.00 s | x 1.02 |
+|  accessor_set.rb   | 0.48 ± 0.00 s | 0.53 ± 0.00 s | x 1.10 |
+|    ivar_get.rb     | 0.52 ± 0.00 s | 0.63 ± 0.00 s | x 1.21 |
+|    ivar_set.rb     | 0.52 ± 0.01 s | 0.66 ± 0.01 s | x 1.25 |
+|   loop_times.rb    | 0.72 ± 0.01 s | 0.60 ± 0.00 s | x 0.84 |
+|    loop_for.rb     | 0.78 ± 0.01 s | 0.71 ± 0.00 s | x 0.91 |
+| loop_whileloop.rb  | 0.52 ± 0.00 s | 0.48 ± 0.01 s | x 0.93 |
+| so_concatenate.rb  | 0.51 ± 0.01 s | 0.48 ± 0.01 s | x 0.94 |
+| string_scan_str.rb | 0.63 ± 0.00 s | 0.88 ± 0.01 s | x 1.40 |
+| string_scan_re.rb  | 0.95 ± 0.00 s | 0.87 ± 0.01 s | x 0.92 |
+| fiber_allocate.rb  | 0.59 ± 0.01 s | 0.41 ± 0.04 s | x 0.69 |
+|  fiber_switch.rb   | 0.64 ± 0.00 s | 0.52 ± 0.01 s | x 0.82 |
+|  so_mandelbrot.rb  | 1.18 ± 0.04 s | 1.36 ± 0.01 s | x 1.15 |
+| app_mandelbrot.rb  | 0.84 ± 0.00 s | 0.95 ± 0.00 s | x 1.13 |
+|    app_fibo.rb     | 0.54 ± 0.01 s | 0.68 ± 0.00 s | x 1.25 |
+|   app_aobench.rb   | 5.89 ± 0.01 s | 9.74 ± 0.03 s | x 1.65 |
+|    so_nbody.rb     | 0.76 ± 0.01 s | 0.94 ± 0.00 s | x 1.22 |
 
 <br>
 Mean and SD of execution time (executed 8 times) in seconds are shown.
@@ -80,21 +84,27 @@ Produce and consume a lot of objects, executing a huge number of floating point 
 ## Memory consumption
 
 To investigate memory consumption, maximum resident set size was measured using gnu-time.
-Memory consumption of ruruby is around 20%-25% as compared with CRuby. ~~but extremely high in some benchmarks (probably due to undetermined bugs)~~ fixed.
+Memory consumption of ruruby is around 20%-25% as compared with CRuby.
 
-|     benchmark      | CRuby  | ruruby |  rate  |
-| :----------------: | :----: | :----: | :----: |
-|   loop_times.rb    | 26.8M  |  3.6M  | x 0.13 |
-|    loop_for.rb     | 26.9M  |  3.6M  | x 0.13 |
-| loop_whileloop.rb  | 26.8M  |  3.6M  | x 0.13 |
-| so_concatenate.rb  | 79.6M  | 34.2M  | x 0.43 |
-| string_scan_str.rb | 28.5M  |  6.2M  | x 0.22 |
-| string_scan_re.rb  | 28.9M  |  6.0M  | x 0.21 |
-|  so_mandelbrot.rb  | 27.2M  |  4.5M  | x 0.17 |
-| app_mandelbrot.rb  | 27.2M  |  4.5M  | x 0.17 |
-|    app_fibo.rb     | 26.8M  |  3.7M  | x 0.14 |
-|   app_aobench.rb   | 27.4M  |  5.9M  | x 0.22 |
-|    so_nbody.rb     | 26.8M  |  3.8M  | x 0.14 |
-|     collatz.rb     | 26.8M  |  3.7M  | x 0.14 |
-|     optcarrot      | 101.3M | 72.1M  | x 0.71 |
-|  optcarrot --opt   | 117.9M | 94.8M  | x 0.80 |
+|     benchmark      |  CRuby  | ruruby |  rate  |
+| :----------------: | :-----: | :----: | :----: |
+|   simple_call.rb   |  26.7M  |   3.5M | x 0.13 |
+|  accessor_get.rb   |  26.6M  |   3.5M | x 0.13 |
+|  accessor_set.rb   |  26.7M  |   3.5M | x 0.13 |
+|    ivar_get.rb     |  26.6M  |   3.5M | x 0.13 |
+|    ivar_set.rb     |  26.6M  |   3.5M | x 0.13 |
+|   loop_times.rb    |  26.7M  |   3.5M | x 0.13 |
+|    loop_for.rb     |  26.8M  |   3.5M | x 0.13 |
+| loop_whileloop.rb  |  26.7M  |   3.5M | x 0.13 |
+| so_concatenate.rb  |  75.8M  |  27.3M | x 0.36 |
+| string_scan_str.rb |  28.2M  |   5.7M | x 0.20 |
+| string_scan_re.rb  |  28.5M  |   5.5M | x 0.19 |
+| fiber_allocate.rb  | 209.7M  | 229.8M | x 1.10 |
+|  fiber_switch.rb   |  26.7M  |   3.5M | x 0.13 |
+|  so_mandelbrot.rb  |  27.2M  |   4.5M | x 0.16 |
+| app_mandelbrot.rb  |  27.1M  |   4.5M | x 0.16 |
+|    app_fibo.rb     |  26.7M  |   3.5M | x 0.13 |
+|   app_aobench.rb   |  27.3M  |   5.8M | x 0.21 |
+|    so_nbody.rb     |  26.8M  |   3.7M | x 0.14 |
+|     optcarrot      | 100.9M  |  65.2M | x 0.65 |
+|  optcarrot --opt   | 117.2M  |  95.1M | x 0.81 |
